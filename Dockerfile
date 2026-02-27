@@ -2,7 +2,8 @@ FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app/src
 
 WORKDIR /app
 
@@ -19,5 +20,5 @@ ENV PORT=8008
 
 EXPOSE ${PORT}
 
-# Adjust the command if your main entrypoint differs
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8008"]
+# FastAPI app is defined in src/server.py as `app`
+CMD ["uvicorn", "src.server:app", "--host", "0.0.0.0", "--port", "8008"]
