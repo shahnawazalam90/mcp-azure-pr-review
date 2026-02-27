@@ -22,9 +22,9 @@ Optional: `AZURE_DEVOPS_CACHE_DIR` (e.g. `./.azure-devops`) to control the Azure
 cd src && python server.py
 ```
 
-Server: `http://localhost:8000`  
-- SSE endpoint: `http://localhost:8000/sse`  
-- Health: `http://localhost:8000/health`
+Server: `http://localhost:8008`  
+- SSE endpoint: `http://localhost:8008/sse`  
+- Health: `http://localhost:8008/health`
 
 **Stdio (CLI):**
 
@@ -81,9 +81,8 @@ When using Docker, the server is at `http://localhost:8008` (SSE: `http://localh
 
 ## Cursor
 
-`.cursor/mcp.json` is set to use `http://localhost:8000/sse`. Start the server above, then use the **azure-pr-review** MCP in Cursor.
+`.cursor/mcp.json` is set to use `http://localhost:8008/sse`. Start the server above, then use the **azure-pr-review** MCP in Cursor.
 
-**SonarQube quality gates:** Use the SonarQube MCP alongside this server in the same review. In your prompt, call `get_project_quality_gate_status` and `search_sonar_issues_in_projects` (with your Sonar project key and PR id) and add a "SonarQube Quality Gate" section to the report. See **instructions.md § 8** for the full flow and prerequisites (Azure Pipelines + SonarScanner PR decoration, Sonar project key).
 
 ## Tools
 
