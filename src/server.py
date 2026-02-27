@@ -139,12 +139,6 @@ async def handle_sse(request):
     return Response()
 
 
-async def handle_messages(request):
-    await sse_transport.handle_post_message(
-        request.scope, request.receive, request._send
-    )
-
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("Azure PR Review MCP running → http://localhost:8000/sse")
@@ -192,8 +186,8 @@ async def test_connection():
 
 
 # SSE routes (append after GET routes so /health and /test-connection match first)
-app.router.routes.append(Route("/sse", endpoint=handle_sse))
-app.router.routes.append(Route("/messages/", endpoint=handle_messages, methods=["POST"]))
+app.router.routes.append(Route("/sse", endpoint=handle_sse, methods=["GET"]))
+app.mount("/messages/", app=sse_transport.handle_post_message)
 
 
 # ── Entry point ─────────────────────────────────────────────────────────────
